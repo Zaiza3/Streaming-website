@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOA Adventure | Ride. Pedal. Repeat.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#171529;
+  --bg2:#211d3b;
+  --card:#292442;
+  --yellow:#ffd477;
+  --orange:#ff9b54;
+  --pink:#ff8fba;
+  --purple:#a994ff;
+  --white:#fff;
+  --muted:#bdb8ce;
+  --dark:#211b35;
+}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--white);line-height:1.7}
+h1,h2,h3,h4,.brand{font-family:"Space Grotesk",sans-serif;line-height:1.2}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.container{width:min(1120px,90%);margin:auto}
+.section{padding:90px 0;scroll-margin-top:85px}
+.section-label{color:var(--yellow);letter-spacing:4px;font-size:.78rem;font-weight:800;margin-bottom:15px}
+.section h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:15px}
+.section-description{color:var(--muted);max-width:720px;font-size:1.05rem;margin-bottom:38px}
+.gradient-text{background:linear-gradient(90deg,var(--yellow),var(--orange),var(--pink));-webkit-background-clip:text;color:transparent}
+header{position:sticky;top:0;z-index:100;background:rgba(23,21,41,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.navbar{min-height:76px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:1.35rem;font-weight:800}
+.brand span{color:var(--yellow)}
+.nav-links{display:flex;gap:23px;align-items:center}
+.nav-links a{font-size:.86rem;color:var(--muted);font-weight:700}
+.nav-links a:hover{color:var(--yellow)}
+.menu-btn{display:none;border:0;background:none;color:white;font-size:1.8rem}
+.hero{min-height:660px;display:flex;align-items:center;background:radial-gradient(circle at 80% 30%,rgba(169,148,255,.2),transparent 32%),radial-gradient(circle at 20% 80%,rgba(255,155,84,.13),transparent 30%)}
+.hero-content{padding:95px 0;max-width:800px}
+.hero-tag{display:inline-block;padding:8px 15px;border:1px solid rgba(255,212,119,.4);color:var(--yellow);border-radius:30px;font-size:.78rem;letter-spacing:2px;font-weight:800;margin-bottom:25px}
+.hero h1{font-size:clamp(3rem,9vw,6.5rem);letter-spacing:-4px;margin-bottom:22px}
+.hero p{max-width:650px;color:var(--muted);font-size:1.15rem;margin-bottom:32px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;border:0;border-radius:30px;padding:13px 23px;font-weight:800;transition:.2s}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:linear-gradient(100deg,var(--yellow),var(--orange));color:#241a2c}
+.btn-outline{border:1px solid rgba(255,255,255,.35);color:white;background:transparent}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:28px}
+.card h3{margin-bottom:12px;font-size:1.3rem}
+.card p{color:var(--muted)}
+.card-icon{font-size:2rem;margin-bottom:15px}
+.tag{display:inline-block;color:var(--yellow);background:rgba(255,212,119,.1);border-radius:20px;padding:5px 12px;font-size:.75rem;font-weight:800;margin-bottom:14px}
+.about-highlight{margin-top:30px;padding:27px;border-left:4px solid var(--yellow);background:rgba(255,255,255,.045);border-radius:0 18px 18px 0;color:var(--muted)}
+.activity-card{min-height:245px;background:linear-gradient(145deg,#30294f,#25203d)}
+.big-emoji{font-size:3rem;margin-bottom:15px}
+.video-section{background:var(--bg2)}
+.video-frame{width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0e0d18;border:1px solid rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;color:var(--muted)}
+.video-frame iframe{width:100%;height:100%;border:0}
+.video-placeholder{max-width:500px}
+.play{font-size:3rem;margin-bottom:12px}
+.video-note{color:var(--muted);font-size:.85rem;margin-top:14px}
+.crew-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.crew-card{background:var(--card);padding:25px;border-radius:22px;text-align:center;border:1px solid rgba(255,255,255,.08)}
+.crew-avatar{width:68px;height:68px;margin:0 auto 15px;border-radius:50%;background:linear-gradient(135deg,var(--yellow),var(--pink));display:grid;place-items:center;color:#211b35;font-family:"Space Grotesk";font-weight:800;font-size:1.3rem}
+.crew-card p{color:var(--muted);font-size:.85rem}
+.favorite-banner{margin-top:25px;padding:22px;text-align:center;border-radius:20px;background:linear-gradient(100deg,rgba(255,212,119,.17),rgba(255,143,186,.13));border:1px solid rgba(255,212,119,.3)}
+.favorite-banner strong{color:var(--yellow)}
+.interaction-section{background:var(--bg2)}
+.interaction-card{background:#f7f3ff;color:var(--dark);border-radius:24px;padding:27px}
+.interaction-card h3{color:var(--dark);margin-bottom:10px}
+.interaction-card p{color:#625b72;font-size:.9rem;margin-bottom:18px}
+.option-list{display:grid;gap:10px}
+.option{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid #e0d9ec;border-radius:13px;background:white;color:var(--dark);cursor:pointer}
+.option:hover{border-color:#a994ff}
+.option input{accent-color:#8064d8}
+.interaction-card .btn{margin-top:17px;background:#31274f;color:white;width:100%}
+.result{margin-top:13px;font-size:.9rem;font-weight:700;color:#59468c}
+textarea,input[type="text"],input[type="number"]{width:100%;border:1px solid #ded6ec;border-radius:13px;padding:13px 15px;background:white;color:var(--dark);outline:none}
+textarea:focus,input:focus{border-color:#a994ff;box-shadow:0 0 0 3px rgba(169,148,255,.18)}
+textarea{resize:vertical}
+.analytics-note{border:1px solid rgba(255,212,119,.35);background:rgba(255,212,119,.07);padding:17px 20px;border-radius:15px;color:var(--muted);margin-bottom:25px;font-size:.9rem}
+.analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.analytics-field{background:var(--card);padding:21px;border-radius:18px}
+.analytics-field label{display:block;font-weight:800;margin-bottom:10px;color:var(--yellow)}
+.analytics-field textarea,.analytics-field input{background:#f7f3ff}
+.analytics-field textarea{min-height:100px}
+.reflection-section{background:var(--bg2)}
+.reflection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:32px}
+.reflection-card{background:#f7f3ff;border-radius:24px;padding:28px;color:#211b35}
+.reflection-card h3{color:#211b35;font-size:1.15rem;font-weight:800;margin-bottom:15px}
+.reflection-card p{color:#514960;font-size:.94rem;line-height:1.8}
+.learned-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.learned-card{padding:25px;background:var(--card);border-radius:20px;border-top:3px solid var(--yellow)}
+.learned-card h3{margin-bottom:10px}
+.learned-card p{color:var(--muted)}
+.privacy-box{background:rgba(169,148,255,.1);border:1px solid rgba(169,148,255,.25);padding:25px;border-radius:20px;color:var(--muted)}
+.privacy-box h3{color:white;margin-bottom:10px}
+footer{padding:40px 0;background:#100f1c;text-align:center;color:var(--muted)}
+footer .brand{color:white;margin-bottom:12px}
+footer small{display:block;margin-top:10px}
+@media(max-width:850px){
+.nav-links{display:none;position:absolute;top:76px;left:0;right:0;padding:22px 5%;background:#211d3b;flex-direction:column;align-items:flex-start;gap:18px}
+.nav-links.active{display:flex}
+.menu-btn{display:block}
+.crew-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+.section{padding:70px 0}
+.grid,.analytics-grid,.reflection-grid,.learned-grid{grid-template-columns:1fr}
+.hero h1{letter-spacing:-2px}
+.card,.reflection-card,.interaction-card{padding:22px}
+}
+@media(max-width:380px){.crew-grid{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="container navbar">
+    <a href="#home" class="brand">MOA <span>ADVENTURE.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#activities">Activities</a>
+      <a href="#video">Watch</a>
+      <a href="#crew">Our Crew</a>
+      <a href="#interaction">Interact</a>
+      <a href="#analytics">Highlights</a>
+      <a href="#reflection">Reflection</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div class="hero-tag">A DAY FULL OF EXPERIENCES</div>
+    <h1>MOA <span class="gradient-text">ADVENTURE.</span></h1>
+    <p>
+      Ride. Pedal. Repeat. Come along as we revisit exciting
+      moments, unexpected reactions, and unforgettable
+      experiences at SM Mall of Asia.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#video">Watch Our Adventure</a>
+      <a class="btn btn-outline" href="#activities">Explore the Highlights</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-label">THE STORY</div>
+    <h2>More Than Just an <span class="gradient-text">Adventure.</span></h2>
+    <p class="section-description">
+      Every adventure has its own story. Ours is filled with
+      excitement, laughter, shared experiences, and moments
+      worth remembering.
+    </p>
+    <div class="about-highlight">
+      From the thrill of the Viking ride to the freedom of
+      biking around the area, this adventure brought together
+      different experiences and gave us memories to look back on.
+    </div>
+  </div>
+</section>
+
+<section class="section" id="activities">
+  <div class="container">
+    <div class="section-label">ADVENTURE HIGHLIGHTS</div>
+    <h2>Two Experiences. <span class="gradient-text">One Adventure.</span></h2>
+    <p class="section-description">
+      A closer look at the moments that made our day memorable.
+    </p>
+    <div class="grid">
+      <article class="card activity-card">
+        <div class="big-emoji">🚢</div>
+        <span class="tag">THRILL EXPERIENCE</span>
+        <h3>The Viking Ride</h3>
+        <p>
+          An exciting ride filled with anticipation, movement,
+          and reactions that made the experience unforgettable.
+        </p>
+      </article>
+      <article class="card activity-card">
+        <div class="big-emoji">🚲</div>
+        <span class="tag">OUTDOOR EXPERIENCE</span>
+        <h3>Biking at MOA</h3>
+        <p>
+          A refreshing way to explore the surroundings,
+          enjoy the moment, and experience another side
+          of the adventure.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section video-section" id="video">
+  <div class="container">
+    <div class="section-label">FEATURED VIDEO</div>
+    <h2>Relive the <span class="gradient-text">Moments.</span></h2>
+    <p class="section-description">
+      The ride, the laughs, the reactions, and everything
+      in between. Press play and enjoy the adventure.
+    </p>
+    <div class="video-frame" id="mainVideo">
+      <div class="video-placeholder">
+        <div class="play">▶️</div>
+        <h3>Our Adventure Film</h3>
+        <p>Coming soon. The best moments deserve a replay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="promotion">
+  <div class="container">
+    <div class="section-label">A QUICK PREVIEW</div>
+    <h2>Get a Taste of the <span class="gradient-text">Adventure.</span></h2>
+    <p class="section-description">
+      A little preview of the fun, excitement, and memories
+      waiting in our featured video.
+    </p>
+    <div class="video-frame" id="promoVideo">
+      <div class="video-placeholder">
+        <div class="play">🎬</div>
+        <h3>Adventure Preview</h3>
+        <p>A glimpse of what's waiting for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="crew">
+  <div class="container">
+    <div class="section-label">THE PEOPLE BEHIND THE MOMENTS</div>
+    <h2>Meet the <span class="gradient-text">Crew.</span></h2>
+    <p class="section-description">
+      Different personalities, shared experiences,
+      and one adventure to remember.
+    </p>
+    <div class="crew-grid">
+      <article class="crew-card"><div class="crew-avatar">F</div><h3>Francesca</h3><p>Adventure Crew</p></article>
+      <article class="crew-card"><div class="crew-avatar">H</div><h3>Hazel</h3><p>Adventure Crew</p></article>
+      <article class="crew-card"><div class="crew-avatar">B</div><h3>Bryce</h3><p>Adventure Crew</p></article>
+      <article class="crew-card"><div class="crew-avatar">Z</div><h3>Zy</h3><p>Adventure Crew</p></article>
+      <article class="crew-card"><div class="crew-avatar">L</div><h3>Lian</h3><p>Adventure Crew</p></article>
+      <article class="crew-card"><div class="crew-avatar">B</div><h3>Bernardo</h3><p>Adventure Crew</p></article>
+    </div>
+    <div class="favorite-banner">
+      🏆 <strong>Group Fan Favorite: Bernardo!</strong>
+      <p>That reaction deserves its own highlight.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section interaction-section" id="interaction">
+  <div class="container">
+    <div class="section-label">YOUR TURN</div>
+    <h2>Join the <span class="gradient-text">Adventure.</span></h2>
+    <p class="section-description">
+      Make your pick, test your memory, and tell us
+      what you'd like to see next.
+    </p>
+
+    <div class="grid">
+      <div class="interaction-card">
+        <h3>⭐ Who's Your Favorite?</h3>
+        <p>Which crew member stood out to you the most?</p>
+        <div class="option-list">
+          <label class="option"><input type="radio" name="favorite" value="Francesca"> Francesca</label>
+          <label class="option"><input type="radio" name="favorite" value="Hazel"> Hazel</label>
+          <label class="option"><input type="radio" name="favorite" value="Bryce"> Bryce</label>
+          <label class="option"><input type="radio" name="favorite" value="Zy"> Zy</label>
+          <label class="option"><input type="radio" name="favorite" value="Lian"> Lian</label>
+          <label class="option"><input type="radio" name="favorite" value="Bernardo"> Bernardo</label>
+        </div>
+        <button class="btn" onclick="submitFavorite()">Submit Vote</button>
+        <div class="result" id="favoriteResult" aria-live="polite"></div>
+      </div>
+
+      <div class="interaction-card">
+        <h3>🧭 Choose Our Next Adventure</h3>
+        <p>If we made another adventure video, what would you choose?</p>
+        <div class="option-list">
+          <label class="option"><input type="radio" name="adventure" value="Food Trip"> Food Trip 🍔</label>
+          <label class="option"><input type="radio" name="adventure" value="Amusement Park"> Amusement Park 🎢</label>
+          <label class="option"><input type="radio" name="adventure" value="Outdoor Adventure"> Outdoor Adventure 🌳</label>
+          <label class="option"><input type="radio" name="adventure" value="Mall Challenge"> Mall Challenge 🛍️</label>
+          <label class="option"><input type="radio" name="adventure" value="Something Different"> Something Different ✨</label>
+        </div>
+        <button class="btn" onclick="submitAdventure()">Submit Choice</button>
+        <div class="result" id="adventureResult" aria-live="polite"></div>
+      </div>
+
+      <div class="interaction-card">
+        <h3>🧠 How Well Did You Watch?</h3>
+        <p>Let's see how much you remember!</p>
+
+        <div style="margin-bottom:18px">
+          <strong>1. Which ride did we feature?</strong>
+          <div class="option-list" style="margin-top:10px">
+            <label class="option"><input type="radio" name="q1" value="Drop Tower"> Drop Tower</label>
+            <label class="option"><input type="radio" name="q1" value="Viking"> Viking</label>
+            <label class="option"><input type="radio" name="q1" value="Dream Twister"> Dream Twister</label>
+          </div>
+        </div>
+
+        <div style="margin-bottom:18px">
+          <strong>2. What was our other main activity?</strong>
+          <div class="option-list" style="margin-top:10px">
+            <label class="option"><input type="radio" name="q2" value="Bowling"> Bowling</label>
+            <label class="option"><input type="radio" name="q2" value="Biking"> Biking</label>
+            <label class="option"><input type="radio" name="q2" value="Swimming"> Swimming</label>
+          </div>
+        </div>
+
+        <div style="margin-bottom:18px">
+          <strong>3. Whose reaction became the group's fan favorite?</strong>
+          <div class="option-list" style="margin-top:10px">
+            <label class="option"><input type="radio" name="q3" value="Bryce"> Bryce</label>
+            <label class="option"><input type="radio" name="q3" value="Lian"> Lian</label>
+            <label class="option"><input type="radio" name="q3" value="Bernardo"> Bernardo</label>
+          </div>
+        </div>
+
+        <button class="btn" onclick="submitQuiz()">Check My Answers</button>
+        <div class="result" id="quizResult" aria-live="polite"></div>
+      </div>
+
+      <div class="interaction-card">
+        <h3>💬 Submit Suggestion</h3>
+        <p>
+          Have an idea for our next adventure?
+          We'd love to hear what you think.
+        </p>
+        <textarea id="suggestionText" rows="6" placeholder="Share your thoughts..."></textarea>
+        <button class="btn" onclick="submitSuggestion()">Submit Suggestion</button>
+        <div class="result" id="suggestionResult" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <p class="video-note">
+      Responses submitted through these interactive features
+      are saved on the device being used and are not sent
+      directly to the adventure crew.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="analytics">
+  <div class="container">
+    <div class="section-label">THE EXPERIENCE IN REVIEW</div>
+    <h2>Audience <span class="gradient-text">Highlights.</span></h2>
+    <p class="section-description">
+      A closer look at the audience's experience,
+      reactions, and feedback.
+    </p>
+
+    <div class="analytics-note">
+      Audience statistics and feedback will be updated
+      as verified results become available.
+    </div>
+
+    <div class="analytics-grid">
+      <div class="analytics-field">
+        <label for="viewers">👥 Number of Viewers</label>
+        <input id="viewers" type="number" min="0" placeholder="Enter number">
+      </div>
+      <div class="analytics-field">
+        <label for="watchtime">⏱️ Average Watch Time</label>
+        <input id="watchtime" type="text" placeholder="Enter average watch time">
+      </div>
+      <div class="analytics-field">
+        <label for="rating">⭐ Average Audience Rating</label>
+        <input id="rating" type="text" placeholder="Enter average rating">
+      </div>
+      <div class="analytics-field">
+        <label for="reactions">❤️ Total Reactions</label>
+        <input id="reactions" type="number" min="0" placeholder="Enter total reactions">
+      </div>
+      <div class="analytics-field">
+        <label for="questions">❓ Number of Q&A Questions</label>
+        <input id="questions" type="number" min="0" placeholder="Enter number of questions">
+      </div>
+      <div class="analytics-field">
+        <label for="feedbackforms">📝 Feedback Forms Collected</label>
+        <input id="feedbackforms" type="number" min="0" placeholder="Enter number of forms">
+      </div>
+      <div class="analytics-field">
+        <label for="popularmoment">🔥 Most-Reacted Moment</label>
+        <textarea id="popularmoment" placeholder="Describe the moment..."></textarea>
+      </div>
+      <div class="analytics-field">
+        <label for="feedbacksummary">💭 Audience Feedback Summary</label>
+        <textarea id="feedbacksummary" placeholder="Summarize the feedback..."></textarea>
+      </div>
+      <div class="analytics-field">
+        <label for="contentrating">🎬 Content Rating</label>
+        <input id="contentrating" type="text" placeholder="Enter rating">
+      </div>
+      <div class="analytics-field">
+        <label for="deliveryrating">🎤 Delivery Rating</label>
+        <input id="deliveryrating" type="text" placeholder="Enter rating">
+      </div>
+      <div class="analytics-field">
+        <label for="designrating">🎨 Design Rating</label>
+        <input id="designrating" type="text" placeholder="Enter rating">
+      </div>
+      <div class="analytics-field">
+        <label for="engagementrating">💬 Engagement Rating</label>
+        <input id="engagementrating" type="text" placeholder="Enter rating">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reflection-section" id="reflection">
+  <div class="container">
+    <div class="section-label">BEHIND THE ADVENTURE</div>
+    <h2>Stream <span class="gradient-text">Reflection.</span></h2>
+    <p class="section-description">
+      A look back at our experience, what we accomplished,
+      and what we learned along the way.
+    </p>
+
+    <div class="reflection-grid">
+      <article class="reflection-card">
+        <h3>🏆 Strengths</h3>
+        <p>
+          Our group's greatest strength throughout the production
+          process was our ability to maintain communication and
+          continue working together despite the difficulties we
+          encountered. Although we experienced changes in our plans
+          and faced moments of uncertainty, we still made an effort
+          to listen to one another, share suggestions, and coordinate
+          our responsibilities. We demonstrated cooperation,
+          adaptability, and perseverance by continuing to work toward
+          our common goal. This showed us that effective teamwork is
+          not simply about having a smooth process, but also about
+          staying committed and communicating when things become
+          challenging.
+        </p>
+      </article>
+
+      <article class="reflection-card">
+        <h3>⚙️ Challenges</h3>
+        <p>
+          One of our main challenges was the repeated changing of
+          ideas and plans during the preparation stage. Our initial
+          planning was not as thorough as it should have been, which
+          resulted in some ideas being reconsidered or replaced when
+          we realized that they were not practical or sufficient for
+          our project. These revisions affected our preparation and
+          required us to adjust our decisions, responsibilities, and
+          approach. We also learned that having several ideas is not
+          enough; each idea must be carefully discussed, evaluated,
+          and planned before moving forward.
+        </p>
+      </article>
+
+      <article class="reflection-card">
+        <h3>💡 Areas for Improvement</h3>
+        <p>
+          For future projects, our group should establish one clear
+          and realistic concept before beginning the production
+          process. We should dedicate more time to discussing the
+          available ideas, evaluating our resources and limitations,
+          assigning responsibilities, and preparing a more organized
+          timeline. Instead of immediately rejecting an unfamiliar
+          suggestion, we should first understand its purpose and
+          consider whether it can improve the project. We should
+          also finalize important decisions earlier to minimize
+          unnecessary changes and use our preparation time more
+          effectively.
+        </p>
+      </article>
+
+      <article class="reflection-card">
+        <h3>🤝 Teamwork and Collaboration</h3>
+        <p>
+          This experience taught us that teamwork requires patience,
+          consideration, and shared responsibility. Not every member
+          will have the same perspective, and disagreements or
+          changes in direction may happen during a collaborative
+          project. What matters is how the group responds to these
+          situations. Despite our difficulties, we continued
+          communicating and finding ways to move forward together.
+          We realized that listening to different perspectives does
+          not weaken a team; when handled properly, it can lead to
+          better decisions and a stronger final output.
+        </p>
+      </article>
+
+      <article class="reflection-card">
+        <h3>🔒 Audience Interaction and Privacy</h3>
+        <p>
+          We learned that audience engagement should be planned and
+          meaningful, especially when incorporating interactive
+          elements such as polls, quizzes, reactions, and questions.
+          We also recognized the importance of protecting the privacy
+          of everyone involved. Our content should avoid exposing
+          personal information and respect individuals who have not
+          given permission to be recorded or identified. Moving
+          forward, we will continue to prioritize responsible
+          communication, proper preparation, and respect for our
+          audience while maintaining the quality and purpose of
+          our content.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section" id="lessons">
+  <div class="container">
+    <div class="section-label">LESSONS WE TAKE WITH US</div>
+    <h2>What We <span class="gradient-text">Learned.</span></h2>
+    <p class="section-description">
+      Every experience leaves us with something worth remembering.
+    </p>
+
+    <div class="learned-grid">
+      <article class="learned-card">
+        <h3>01. Stick to One Main Idea</h3>
+        <p>
+          A clear and realistic concept gives a team direction.
+          Taking time to plan before starting makes the process
+          more organized and manageable.
+        </p>
+      </article>
+      <article class="learned-card">
+        <h3>02. Listen Before Judging</h3>
+        <p>
+          An idea should not be dismissed immediately.
+          Understanding its purpose and considering its
+          possibilities can lead to better decisions.
+        </p>
+      </article>
+      <article class="learned-card">
+        <h3>03. Teamwork Matters</h3>
+        <p>
+          Communication and cooperation become even more
+          important when things do not go as planned.
+          Listening to one another helps a team move forward.
+        </p>
+      </article>
+      <article class="learned-card">
+        <h3>04. Revisions Are Part of Growth</h3>
+        <p>
+          Revising an idea is not automatically a failure.
+          It can be part of making something better when
+          changes are thoughtful and well-planned.
+        </p>
+      </article>
+    </div>
+
+    <div class="about-highlight" style="margin-top:28px">
+      <strong style="color:var(--yellow)">One thing we'll remember:</strong>
+      The best experiences are not always the ones that go
+      perfectly, but the ones that teach us how to grow together.
+    </div>
+  </div>
+</section>
+
+<section class="section" id="privacy">
+  <div class="container">
+    <div class="section-label">A RESPECTFUL EXPERIENCE</div>
+    <h2>Respect. Safety. <span class="gradient-text">Privacy.</span></h2>
+    <div class="privacy-box">
+      <h3>🔒 Our Commitment</h3>
+      <p>
+        We value the privacy and comfort of everyone involved.
+        Personal information should remain protected, and
+        individuals should not be recorded or identified without
+        their permission. We aim to create an enjoyable and
+        respectful experience for everyone.
+      </p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="brand">MOA <span class="gradient-text">ADVENTURE.</span></div>
+    <p>Ride. Pedal. Repeat.</p>
+    <small>Every ride has a story. Every moment becomes a memory.</small>
+  </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+  });
+});
+
+function saveLocalVote(key, value) {
+  try {
+    if (localStorage.getItem(key)) return false;
+    localStorage.setItem(key, value);
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
+function submitFavorite() {
+  const selected = document.querySelector('input[name="favorite"]:checked');
+  const result = document.getElementById("favoriteResult");
+
+  if (!selected) {
+    result.textContent = "Please choose a crew member first.";
+    return;
+  }
+
+  const saved = saveLocalVote("moaFavoriteVote", selected.value);
+  result.textContent = saved
+    ? "Thanks for voting! Your choice has been saved on this device."
+    : "A vote has already been saved on this device.";
+}
+
+function submitAdventure() {
+  const selected = document.querySelector('input[name="adventure"]:checked');
+  const result = document.getElementById("adventureResult");
+
+  if (!selected) {
+    result.textContent = "Please choose an adventure first.";
+    return;
+  }
+
+  const saved = saveLocalVote("moaAdventureVote", selected.value);
+  result.textContent = saved
+    ? "Thanks for sharing your idea!"
+    : "A choice has already been saved on this device.";
+}
+
+function submitQuiz() {
+  const answers = {
+    q1: "Viking",
+    q2: "Biking",
+    q3: "Bernardo"
+  };
+
+  let score = 0;
+  let completed = true;
+
+  Object.keys(answers).forEach(question => {
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (!selected) {
+      completed = false;
+    } else if (selected.value === answers[question]) {
+      score++;
+    }
+  });
+
+  const result = document.getElementById("quizResult");
+
+  if (!completed) {
+    result.textContent = "Please answer all three questions first.";
+    return;
+  }
+
+  result.textContent = "You scored " + score + " out of 3. " +
+    (score === 3
+      ? "Excellent! You remember every detail!"
+      : "Thanks for playing! Give it another try.");
+}
+
+function submitSuggestion() {
+  const field = document.getElementById("suggestionText");
+  const result = document.getElementById("suggestionResult");
+  const suggestion = field.value.trim();
+
+  if (!suggestion) {
+    result.textContent = "Please write a suggestion first.";
+    return;
+  }
+
+  try {
+    const suggestions = JSON.parse(
+      localStorage.getItem("moaSuggestions") || "[]"
+    );
+
+    suggestions.push({
+      message: suggestion,
+      date: new Date().toISOString()
+    });
+
+    localStorage.setItem("moaSuggestions", JSON.stringify(suggestions));
+    field.value = "";
+    result.textContent = "Thank you! Your suggestion has been saved on this device.";
+  } catch (error) {
+    result.textContent = "Sorry, your suggestion could not be saved.";
+  }
+}
+</script>
+</body>
+</html>
